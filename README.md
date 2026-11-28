@@ -41,7 +41,8 @@ python scripts/install_jct_custom_suite.py --suite-dir "%LOCALAPPDATA%\JCT_Antig
 
 ### Optional: 3D Video Media Server (Port 8799)
 
-1. Place `.mp4` files and matching poster images in your configured media root (`JCT_MEDIA_DIR`), then start `pythonw services/media_server_8799.py`.
+1. Place `.mp4` files and matching poster images in your configured media root (`JCT_MEDIA_DIR`, defaulting to `%LOCALAPPDATA%\JCT_Antigravity_Suite\media`), then start `pythonw services/media_server_8799.py`.
 2. Set your matching local media token via `localStorage.setItem('jct_media_token', '<YOUR_TOKEN>')` (published files use the placeholder `REPLACE_WITH_LOCAL_TOKEN`).
+3. Optional local `file://` failover: set `localStorage.setItem('jct_media_file_base', 'file:///path/to/media')` in the renderer DevTools console; when unset, `hyper-video-bg` streams exclusively over `http://127.0.0.1:8799`.
 
 Restart or reload Antigravity after installation so BetterGravity loads all enabled plugins.
