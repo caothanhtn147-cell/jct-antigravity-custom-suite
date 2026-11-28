@@ -1,7 +1,8 @@
 "use strict";
 // JCT Titanium Quota Local HTTP Micro-Bridge (127.0.0.1:8798 - Hardened Origin/Host & Error Handling)
 const http = require("http");
-const { fetchQuotaSnapshot } = require("F:\\JCT_TITANIUM_SUITE\\jct_quota_service.cjs");
+const path = require("path");
+const { fetchQuotaSnapshot } = require(path.join(__dirname, "jct_quota_service.cjs"));
 
 const HOST = "127.0.0.1";
 const PORT = 8798;

@@ -1,0 +1,55 @@
+name: CI Integrity & Hygiene
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run static integrity checks
+        run: python -B scripts/check_integrity.py
+
+      - name: Verify required open-source packaging files
+        run: |
+          for f in README.md LICENSE SECURITY.md CHANGELOG.md .gitignore .gitattributes .editorconfig SKILL.md; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+
+  windows-smoke:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run static integrity checks on Windows
+        run: python -B scripts/check_integrity.py
+
+      - name: Smoke test installer (--no-launch)
+        run: python -B scripts/install_jct_custom_suite.py --no-launch --suite-dir "$env:RUNNER_TEMP\jct_suite"
