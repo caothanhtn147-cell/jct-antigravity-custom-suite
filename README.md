@@ -23,7 +23,7 @@ A non-invasive, BetterGravity-compatible visual customization and telemetry suit
 - `scripts/`
   - `check_integrity.py` — Static syntax validation (`node --check`, Python `ast.parse`, and JSON manifest validation).
   - `install_jct_custom_suite.py` — Portable installer syncing plugins, services, `settings.json`, and startup launcher.
-- `docs/ci.yml` — Reference GitHub Actions workflow (Linux static checks + Windows installer smoke test).
+- `.github/workflows/ci.yml` — GitHub Actions CI workflow (Linux static checks + Windows installer smoke test).
 - `references/ARCHITECTURE.md` — Technical design notes and security hardening checklist.
 
 ## Quick Start
