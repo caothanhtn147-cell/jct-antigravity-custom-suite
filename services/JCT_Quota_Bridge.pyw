@@ -10,8 +10,6 @@ HEALTH_URL = "http://127.0.0.1:8798/health"
 
 def resolve_http_bridge_script() -> str:
     candidates = []
-    if os.environ.get("JCT_SUITE_DIR"):
-        candidates.append(os.path.join(os.path.expandvars(os.environ["JCT_SUITE_DIR"]), "jct_quota_http.cjs"))
     ptr_file = os.path.expandvars(r"%APPDATA%\BetterGravity\jct_suite_dir.txt")
     if os.path.isfile(ptr_file):
         try:
@@ -21,6 +19,8 @@ def resolve_http_bridge_script() -> str:
                 candidates.append(os.path.join(custom_dir, "jct_quota_http.cjs"))
         except OSError:
             pass
+    if os.environ.get("JCT_SUITE_DIR"):
+        candidates.append(os.path.join(os.path.expandvars(os.environ["JCT_SUITE_DIR"]), "jct_quota_http.cjs"))
     candidates.append(os.path.join(os.path.expandvars(r"%LOCALAPPDATA%\JCT_Antigravity_Suite"), "jct_quota_http.cjs"))
     candidates.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jct_quota_http.cjs"))
     for p in candidates:

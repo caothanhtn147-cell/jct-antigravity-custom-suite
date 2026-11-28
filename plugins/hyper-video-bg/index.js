@@ -1,8 +1,10 @@
 // JCT HyperReal & Anime Glass Studio v3.2 (Full Parity + Bug-Free Harmonized)
 // 3D Times Square + Anime Live + WLOP Cosmic + Pre-baked L-Glass + Split-Browser Cutout + Mali Greeting (Multi-line)
-// + Sobel Sketch Reveal + Boot HUD (Auto Boot) + Auto Task Voice List + User/Agent Avatars + Input/Bubble Ornaments + Persistent F: Config
+// + Sobel Sketch Reveal + Boot HUD (Auto Boot) + Auto Task Voice List + User/Agent Avatars + Input/Bubble Ornaments + Persistent Media Config
 (function () {
   const API = 'http://127.0.0.1:8799';
+  const MEDIA_FILE_BASE = (localStorage.getItem('jct_media_file_base') || '').replace(/\/+$/, '');
+  const localMediaUrl = (sub) => (MEDIA_FILE_BASE ? MEDIA_FILE_BASE + sub : '');
   const TOKEN = localStorage.getItem('jct_media_token') || 'REPLACE_WITH_LOCAL_TOKEN';
   const KEY = 'jct-hv-prefs-v3';
   const OWNER_KEY = 'jct-bg-owner';
@@ -16,8 +18,8 @@
       desc: 'Rồng kim loại phá vỡ màn hình LED Times Square',
       video: '/ready/rong_co_khi_3D.mp4',
       poster: '/posters/rong_co_khi_3D.jpg',
-      localFile: 'file:///F:/JCT_MEDIA/HyperReal/ready/rong_co_khi_3D.mp4',
-      localPoster: 'file:///F:/JCT_MEDIA/HyperReal/posters/rong_co_khi_3D.jpg',
+      localFile: localMediaUrl('/ready/rong_co_khi_3D.mp4'),
+      localPoster: localMediaUrl('/posters/rong_co_khi_3D.jpg'),
       badge: '3D NAKED-EYE',
       kind: 'video',
       color: '#00ff88'
@@ -28,8 +30,8 @@
       desc: 'Sóng đại dương bẻ cong bể kính Times Square',
       video: '/ready/song_than_kinh_3D.mp4',
       poster: '/posters/song_than_kinh_3D.jpg',
-      localFile: 'file:///F:/JCT_MEDIA/HyperReal/ready/song_than_kinh_3D.mp4',
-      localPoster: 'file:///F:/JCT_MEDIA/HyperReal/posters/song_than_kinh_3D.jpg',
+      localFile: localMediaUrl('/ready/song_than_kinh_3D.mp4'),
+      localPoster: localMediaUrl('/posters/song_than_kinh_3D.jpg'),
       badge: 'WATER ILLUSION',
       kind: 'video',
       color: '#00e5ff'
@@ -40,8 +42,8 @@
       desc: 'Thác nước siêu thực đổ xuyên không gian',
       video: '/ready/thac_nuoc_3D.mp4',
       poster: '/posters/thac_nuoc_3D.jpg',
-      localFile: 'file:///F:/JCT_MEDIA/HyperReal/ready/thac_nuoc_3D.mp4',
-      localPoster: 'file:///F:/JCT_MEDIA/HyperReal/posters/thac_nuoc_3D.jpg',
+      localFile: localMediaUrl('/ready/thac_nuoc_3D.mp4'),
+      localPoster: localMediaUrl('/posters/thac_nuoc_3D.jpg'),
       badge: 'DIGITAL NATURE',
       kind: 'video',
       color: '#bd00ff'
@@ -52,8 +54,8 @@
       desc: 'Nền động Anime tuyết rơi kính trong suốt',
       video: '/ready/anime_gemini_chan.mp4',
       poster: '/posters/anime_gemini_chan.webp',
-      localFile: 'file:///F:/JCT_MEDIA/HyperReal/ready/anime_gemini_chan.mp4',
-      localPoster: 'file:///F:/JCT_MEDIA/HyperReal/posters/anime_gemini_chan.webp',
+      localFile: localMediaUrl('/ready/anime_gemini_chan.mp4'),
+      localPoster: localMediaUrl('/posters/anime_gemini_chan.webp'),
       badge: 'ANIME GLASS',
       kind: 'video',
       color: '#a855f7'
@@ -64,8 +66,8 @@
       desc: 'Nền động Anime Furina ánh sáng xanh kính mờ',
       video: '/ready/anime_furina_live.mp4',
       poster: '/posters/anime_furina_live.webp',
-      localFile: 'file:///F:/JCT_MEDIA/HyperReal/ready/anime_furina_live.mp4',
-      localPoster: 'file:///F:/JCT_MEDIA/HyperReal/posters/anime_furina_live.webp',
+      localFile: localMediaUrl('/ready/anime_furina_live.mp4'),
+      localPoster: localMediaUrl('/posters/anime_furina_live.webp'),
       badge: 'ANIME GLASS',
       kind: 'video',
       color: '#38bdf8'
@@ -76,8 +78,8 @@
       desc: 'Ảnh tĩnh 2K kèm hoa văn góc & viền trang trí SVG',
       image: '/assets/wlop_cosmic_2k.webp',
       poster: '/assets/wlop_cosmic_2k.webp',
-      localFile: 'file:///F:/JCT_MEDIA/HyperReal/assets/wlop_cosmic_2k.webp',
-      localPoster: 'file:///F:/JCT_MEDIA/HyperReal/assets/wlop_cosmic_2k.webp',
+      localFile: localMediaUrl('/assets/wlop_cosmic_2k.webp'),
+      localPoster: localMediaUrl('/assets/wlop_cosmic_2k.webp'),
       badge: '2K ORNAMENT',
       kind: 'image',
       color: '#fbbf24'
@@ -872,7 +874,7 @@
       desc: 'Video riêng (SSD F:)',
       video: v.url,
       poster: '',
-      localFile: `file:///F:/JCT_MEDIA/HyperReal/user_media/${encodeURIComponent(v.fileName)}`,
+      localFile: localMediaUrl(`/user_media/${encodeURIComponent(v.fileName)}`),
       badge: 'USER VIDEO',
       kind: 'video',
       deletable: true,
@@ -1220,7 +1222,7 @@
             desc: 'Video từ thư mục ready (SSD F:)',
             video: live.video,
             poster: live.poster,
-            localFile: `file:///F:/JCT_MEDIA/HyperReal${rawPath}`,
+            localFile: localMediaUrl(rawPath),
             badge: '3D CLIP',
             kind: 'video',
             color: '#00ff88'

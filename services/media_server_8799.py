@@ -1,9 +1,9 @@
 r"""JCT HyperReal Media Server v3.2 (Persistent Config + Full Assets)
-Lang nghe 127.0.0.1:8799 tren o F: (0 byte o C).
-- Luu cau hinh ben vung tai F:\JCT_MEDIA\HyperReal\studio_config.json qua GET/POST /config (khong mat khi Antigravity doi port).
-- Bo sung timeout ket noi, gioi han tong dung luong user_media (512 MB), UPLOAD_LOCK + CONFIG_LOCK.
-- Upload ghi ra file .part tam, chi os.replace khi doc du Content-Length.
-- Ho tro .svg tinh chi trong /assets (chong stored XSS o /user_media).
+Binds 127.0.0.1:8799 using JCT_MEDIA_DIR (defaults to %LOCALAPPDATA%\JCT_Antigravity_Suite\media).
+- Persists configuration in <ROOT>\studio_config.json via GET/POST /config.
+- Enforces connection timeouts, 512 MB user_media cap, and UPLOAD_LOCK + CONFIG_LOCK.
+- Atomic .part uploads with os.replace after full Content-Length read.
+- Serves static .svg only under /assets (prevents stored XSS in /user_media).
 """
 import os
 import sys
@@ -21,7 +21,10 @@ UPLOAD_LOCK = threading.Lock()
 CONFIG_LOCK = threading.Lock()
 RESERVED_UPLOAD_BYTES = 0
 
-ROOT = r"F:\JCT_MEDIA\HyperReal"
+ROOT = os.environ.get(
+    "JCT_MEDIA_DIR",
+    os.path.join(os.path.expandvars(r"%LOCALAPPDATA%\JCT_Antigravity_Suite"), "media"),
+)
 PORT = 8799
 READY_DIR = os.path.join(ROOT, "ready")
 POSTERS_DIR = os.path.join(ROOT, "posters")
