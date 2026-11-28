@@ -1,0 +1,7 @@
+{
+  "name": "JCT Quota Telemetry",
+  "description": "Obsidian Titanium Shadow-DOM Sidebar Quota Widget (5h & Weekly remaining + reset countdown) powered by JCT Local Micro-Bridge.",
+  "version": "1.0.0",
+  "author": "JCT",
+  "main": "index.js"
+}

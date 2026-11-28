@@ -1,0 +1,9 @@
+{
+  "name": "Master Visual Suite",
+  "description": "Supreme 23 Live ASCII Wallpapers & Deep Stylized Themes Suite for Google Antigravity with Top-Bar Themes Button, Agent Reactivity, and Instant Hot-Switching.",
+  "version": "1.0.0",
+  "author": "JCT Sovereign AI Architecture",
+  "main": "index.js",
+  "styles": ["styles/visual-suite.css"],
+  "source": "F:/TOOL/ANTIGRAVITY_ASCII_WALLPAPERS"
+}

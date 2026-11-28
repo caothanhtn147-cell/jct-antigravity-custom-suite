@@ -1,0 +1,7 @@
+{
+  "name": "HyperReal Video Background",
+  "description": "3D / Times Square style video backgrounds for Antigravity, played from F:\\JCT_MEDIA\\HyperReal with a work/cinema mode and a top-bar picker.",
+  "version": "1.0.0",
+  "author": "JCT",
+  "main": "index.js"
+}
